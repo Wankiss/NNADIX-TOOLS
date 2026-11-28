@@ -1,0 +1,6 @@
+{
+  "name": "NNADIX TOOLS",
+  "description": "Offline-first inventory management, point-of-sale, invoicing, and gross profit bookkeeping PWA for NNADIX TOOLS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

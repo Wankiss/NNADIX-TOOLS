@@ -1,0 +1,1932 @@
+# NNADIX TOOLS
+## Comprehensive Software Project Description & Product Requirements Document (PRD)
+
+**Project Name:** NNADIX TOOLS  
+**Project Type:** Offline-First Inventory Management, Sales, Lending, Bookkeeping and Business Management Software  
+**Primary Platform:** macOS Desktop  
+**Additional Platforms:** Android and iOS (iPhone)  
+**Development Framework:** Flutter  
+**Programming Language:** Dart  
+**Database:** SQLite  
+**State Management:** Riverpod  
+**Development Methodology:** Practical Vibe Coding with AI  
+**Document Purpose:** Complete project specification for AI-assisted software development.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Introduction
+
+NNADIX TOOLS is a modern, professional inventory management and bookkeeping application designed to manage the daily business operations of a tools, machinery, equipment and accessories retail business.
+
+The application is intended to provide a centralized system for managing products, inventory, restocking, sales, customer transactions, lending, returns, payments, invoices, business expenses (if introduced), financial performance and operational reports.
+
+The software will replace manual record-keeping and fragmented business tracking with a structured, reliable and easy-to-use digital management system.
+
+The application must be capable of recording and tracking every important business transaction, including products purchased for resale, products sold to customers, products temporarily lent to colleagues or customers, products returned, outstanding payments and profits generated from sales.
+
+NNADIX TOOLS must be designed as a real business management application, not merely a collection of attractive dashboard screens.
+
+Its underlying database, calculations, transaction history and business rules must be reliable enough to support actual day-to-day business operations.
+
+## 1.2 Primary Objectives
+
+The main objectives are:
+
+1. Digitize inventory and stock management.
+2. Maintain accurate records of all products and stock movements.
+3. Record sales transactions and generate professional invoices.
+4. Track products lent to colleagues or customers.
+5. Manage product returns and outstanding lent items.
+6. Track full payments and part payments.
+7. Identify pending transactions and outstanding financial balances.
+8. Calculate gross profit per product, transaction, day, week, month, year and custom date range.
+9. Generate professional invoices, receipts and business reports.
+10. Provide separate access levels for administrators and cashiers.
+11. Maintain a complete history of important business activities.
+12. Operate without requiring an internet connection for normal local business operations.
+13. Provide an attractive, professional interface suitable for both desktop and mobile devices.
+
+## 1.3 Target Business
+
+The application is designed for NNADIX TOOLS, a business dealing in tools, machines, equipment and accessories, including products such as:
+
+- Power tools.
+- Welding machines.
+- Generators and related equipment.
+- Hand tools.
+- Measuring instruments.
+- Construction equipment.
+- Safety boots.
+- Safety jackets.
+- Safety gloves.
+- Other tools and industrial accessories.
+
+The product categories should be configurable rather than permanently restricted to this list.
+
+---
+
+# 2. PLATFORMS AND TECHNOLOGY STACK
+
+## 2.1 Target Platforms
+
+The application must support:
+
+- macOS desktop computers as the primary platform.
+- Android smartphones.
+- iPhones running iOS.
+
+The application should use a shared Flutter codebase wherever practical.
+
+The desktop interface should be optimized for larger screens, mouse interaction, keyboard input and efficient business operations.
+
+The mobile interface should adapt to smaller screens, touch interaction and mobile navigation.
+
+The application must not simply display a desktop layout scaled down to fit a phone. Each platform should have a suitable responsive layout while maintaining the same visual identity and business functionality.
+
+## 2.2 Recommended Technology Stack
+
+| Component | Technology |
+|---|---|
+| Framework | Flutter |
+| Programming language | Dart |
+| Local database | SQLite |
+| Database access | SQLite package with desktop FFI support |
+| State management | Riverpod |
+| Navigation | Flutter Router |
+| PDF generation | Flutter-compatible PDF library |
+| Data export | CSV and PDF |
+| Version control | Git |
+| Remote repository | GitHub |
+| Testing | Flutter unit, widget and integration tests |
+
+The exact compatible package versions must be selected during project setup and documented.
+
+Do not install unnecessary dependencies or introduce alternative frameworks without a clear technical reason.
+
+## 2.3 Offline-First Architecture
+
+Offline functionality is a fundamental requirement.
+
+The application must be able to perform its core operations without an internet connection, including:
+
+- Creating products.
+- Viewing inventory.
+- Restocking products.
+- Recording sales.
+- Recording lending transactions.
+- Recording returns.
+- Recording payments.
+- Generating invoices and receipts.
+- Viewing transaction history.
+- Calculating profits.
+- Generating local reports.
+
+All primary business records must be stored in a local SQLite database.
+
+Internet connectivity must not be required for ordinary sales or inventory operations.
+
+The first implementation should prioritize a reliable local database on each device.
+
+If multiple devices later need to share the same business records, a separate synchronization architecture will be required. Shared records must never be assumed to synchronize automatically merely because the application runs on multiple platforms.
+
+---
+
+# 3. VISUAL IDENTITY AND USER EXPERIENCE
+
+## 3.1 Overall Design Direction
+
+NNADIX TOOLS must have a premium, modern, professional software interface.
+
+The visual direction is:
+
+**Dark glassmorphism, matte charcoal surfaces, INGCO-inspired orange accents, clean white typography and elegant translucent interface components.**
+
+The design should communicate professionalism, reliability, precision and efficiency.
+
+It should resemble a polished modern business management platform rather than a generic inventory application.
+
+## 3.2 Brand Colors
+
+Primary colors:
+
+- Orange: #FF6B00
+- Matte black.
+- Dark charcoal.
+- White.
+- Muted grey for secondary text.
+
+Orange should be used for important actions, active navigation, highlights and key indicators.
+
+Red should communicate errors, losses, overdue conditions and warnings.
+
+Green should communicate successful operations and positive financial results.
+
+Yellow or amber should communicate pending conditions and caution.
+
+Avoid unnecessary blue and purple accents.
+
+## 3.3 Interface Characteristics
+
+The interface should use:
+
+- Modern glassmorphism cards.
+- Dark translucent panels.
+- Subtle reflections and shadows.
+- Thin, elegant borders.
+- Rounded corners.
+- Clean typography.
+- Consistent spacing.
+- Carefully organized information.
+- Professional data tables.
+- Attractive dashboard cards.
+- Clear icons relevant to tools, inventory and business management.
+- Subtle transitions and interactions.
+
+Avoid:
+
+- Cartoon illustrations.
+- Unnecessary decorative elements.
+- Excessive gradients.
+- Oversized icons.
+- Cluttered dashboards.
+- Inconsistent layouts.
+- Excessive animation.
+- Different visual styles between screens.
+
+## 3.4 Brand Identity
+
+The application name must always be displayed as:
+
+**NNADIX TOOLS**
+
+The official tagline is:
+
+**Quality Tools. Reliable Results.**
+
+The splash screen should be minimal and professional, showing only the NNADIX TOOLS logo and its exact tagline against a dark background.
+
+It must not contain unnecessary buttons, dashboard content, navigation elements, loading decorations or additional marketing text.
+
+## 3.5 Design Consistency
+
+Approved Google Flow interface designs and screenshots should be used as visual references during development.
+
+When a design reference is supplied, the AI developer must preserve its:
+
+- Layout.
+- Spacing.
+- Typography.
+- Color palette.
+- Component proportions.
+- Border radius.
+- Alignment.
+- Visual hierarchy.
+
+Do not redesign existing screens without authorization.
+
+Desktop and mobile layouts may adapt to their respective screen sizes, but they must remain visually consistent.
+
+---
+
+# 4. USER ROLES AND ACCESS CONTROL
+
+The application must support two primary user roles.
+
+## 4.1 Administrator
+
+The administrator has full control over the application.
+
+Administrative permissions include:
+
+- Access to the main dashboard.
+- Create and manage products.
+- Edit product information.
+- Archive products.
+- Manage product categories.
+- Record restocking.
+- View inventory movements.
+- View all sales.
+- View all lending transactions.
+- Record and manage returns.
+- View all pending transactions.
+- Manage users and cashiers.
+- View financial reports.
+- View profit reports.
+- View business performance.
+- Configure invoice settings.
+- Configure business information.
+- Manage backups.
+- View audit history.
+- Manage authorized corrections and stock adjustments.
+
+## 4.2 Cashier
+
+The cashier has restricted operational access.
+
+Cashier permissions include:
+
+- Access the cashier dashboard.
+- View available products.
+- Check current stock quantities.
+- Record sales.
+- Enter actual selling prices.
+- Generate sales invoices.
+- Record lending transactions.
+- Generate lending receipts.
+- Record product returns, subject to the configured rules.
+- View relevant transaction records.
+- Search and track invoices where permitted.
+
+Cashiers must not be able to:
+
+- Create or permanently delete products.
+- Change product cost prices.
+- Record restocking unless explicitly authorized.
+- Manage administrator accounts.
+- Change critical business settings.
+- Alter historical financial records.
+- Modify existing stock balances without an authorized adjustment process.
+
+## 4.3 Authentication and Security
+
+Users must authenticate before accessing the application.
+
+The system should support:
+
+- Administrator login.
+- Cashier login.
+- Secure password storage.
+- User account management.
+- Session management.
+- Account activation and deactivation.
+- Role-based permissions.
+
+Permissions must be enforced in the business logic and database access layer, not merely by hiding interface buttons.
+
+An unauthorized user must not be able to perform a restricted operation by bypassing the user interface.
+
+---
+
+# 5. DASHBOARD
+
+The dashboard should provide a clear overview of business performance and important operational information.
+
+## 5.1 Main Dashboard Information
+
+Recommended dashboard cards:
+
+- Total Products.
+- Total Inventory Units.
+- Total Sales Today.
+- Total Gross Profit Today.
+- Total Transactions Today.
+- Total Restocking Activity.
+- Products Currently Lent.
+- Pending Payments.
+- Outstanding Transactions.
+- Low Stock Products.
+
+## 5.2 Dashboard Charts
+
+Include useful visualizations such as:
+
+- Sales performance over time.
+- Gross profit over time.
+- Top-selling products.
+- Revenue by product category.
+- Inventory status.
+- Recent transaction activity.
+
+## 5.3 Recent Activities
+
+Display recent business activities, including:
+
+- Recent sales.
+- Recent restocking.
+- Recent lending.
+- Recent returns.
+- Recent payments.
+- Important inventory adjustments.
+
+The administrator dashboard may display broader financial information.
+
+The cashier dashboard should emphasize operational tasks such as recording sales, checking products and processing lending transactions.
+
+---
+
+# 6. PRODUCT AND INVENTORY MANAGEMENT
+
+Inventory management is one of the most important parts of NNADIX TOOLS.
+
+The system must maintain accurate stock records and provide complete visibility into product movements.
+
+## 6.1 Product Creation
+
+The administrator should be able to add new products.
+
+The Add Product page must contain the following fields:
+
+1. Product Name.
+2. Product Code or SKU.
+3. Product Category.
+4. Cost Price.
+5. Opening Stock Quantity.
+6. Minimum Stock Level.
+7. Optional Product Image.
+8. Date Created.
+
+### Cost Price Requirement
+
+Every product must have a recorded cost price.
+
+Cost price represents the amount the business pays to acquire one unit of that product.
+
+The system must not require a fixed selling price because NNADIX TOOLS does not operate with a fixed selling price for every product.
+
+The selling price will be entered dynamically whenever a sale is recorded.
+
+Cost price is essential for profit calculations.
+
+Product codes should be unique to prevent duplicate product records.
+
+### Opening Stock
+
+When a product is created with an opening stock quantity, the application must record that quantity as an opening stock movement.
+
+It must not simply insert an arbitrary stock balance without creating a corresponding stock record.
+
+Product creation and its opening stock movement should be saved together in a database transaction.
+
+## 6.2 Product Listing
+
+The inventory page should display:
+
+- Product Name.
+- Product Code.
+- Category.
+- Cost Price.
+- Current Stock.
+- Minimum Stock Level.
+- Inventory Status.
+- Available Actions.
+
+The page should provide:
+
+- Search.
+- Category filters.
+- Low-stock filters.
+- Sorting.
+- Product details.
+- Edit product information.
+- Archive product.
+
+## 6.3 Product Details
+
+Each product should have a dedicated details page.
+
+The page should display:
+
+- Product name.
+- Product code.
+- Category.
+- Cost price.
+- Current stock.
+- Minimum stock.
+- Total quantity restocked.
+- Total quantity sold.
+- Total quantity lent.
+- Total quantity returned.
+- Historical transactions.
+- Inventory movement history.
+- Profit generated from sales of the product.
+
+## 6.4 Inventory Ledger
+
+The application must use a stock movement ledger.
+
+Stock should never be treated as an isolated number that can be freely overwritten.
+
+Every stock movement must have a corresponding record.
+
+Stock increases through:
+
+- Opening stock.
+- Restocking.
+- Valid product returns.
+- Authorized stock adjustments.
+
+Stock decreases through:
+
+- Completed sales.
+- Lending transactions.
+- Authorized stock adjustments.
+
+The general inventory calculation is:
+
+**Current Stock = Opening Stock + Restocking + Returns + Positive Adjustments - Sales - Lending - Negative Adjustments**
+
+Every movement should record:
+
+- Product.
+- Movement type.
+- Quantity.
+- Previous stock.
+- New stock.
+- Date and time.
+- User responsible.
+- Related transaction reference.
+- Reason or notes where applicable.
+
+The system must prevent stock from becoming negative through ordinary sales or lending operations.
+
+## 6.5 Low Stock Alerts
+
+The application should automatically identify products whose current stock has reached or fallen below their minimum stock threshold.
+
+Display low-stock indicators on the dashboard and inventory page.
+
+---
+
+# 7. RESTOCKING MANAGEMENT
+
+The administrator must be able to record new stock purchases.
+
+The Restocking page should contain:
+
+- Product.
+- Quantity purchased.
+- Unit purchase cost.
+- Total purchase cost.
+- Supplier name.
+- Date.
+- Notes.
+
+The system should display:
+
+- Previous stock.
+- Quantity added.
+- New stock balance.
+- Restocking reference.
+- User who recorded the restocking.
+
+Restocking must increase the product's stock through a ledger entry.
+
+The application must retain restocking history.
+
+Restocking must not silently overwrite previous records.
+
+### Cost Price Consideration
+
+The system must preserve historical purchase costs.
+
+If a product is acquired at a different price during a new restocking operation, the system should retain the actual purchase cost for that restocking record.
+
+For the initial implementation, the product's recorded current cost price can serve as the cost basis for new sales, with a snapshot of that unit cost stored on each sale line.
+
+Changes to a product's current cost price must not retroactively alter historical sales profits.
+
+A future weighted-average costing method may be introduced for more advanced inventory valuation, but it must be explicitly implemented and consistently applied rather than mixed with the initial costing method.
+
+---
+
+# 8. SALES MANAGEMENT
+
+The Sales module allows authorized users to record customer purchases.
+
+## 8.1 Sales Page
+
+The sales page should allow the cashier to:
+
+- Search for a product.
+- Select a product.
+- Enter quantity.
+- View available stock.
+- View the product's cost price where permission allows.
+- Enter the actual selling price.
+- Add multiple products to one transaction.
+- Add customer information.
+- Review the transaction.
+- Confirm the sale.
+
+### Dynamic Selling Price
+
+There must be no compulsory fixed selling price on the product creation page.
+
+The selling price must be entered during the sales process.
+
+Each sale line must retain its own actual selling price.
+
+The application must validate that:
+
+- The quantity is greater than zero.
+- The selling price is valid.
+- The product exists.
+- Sufficient stock is available.
+- The transaction is not duplicated.
+- All required information is provided.
+
+Stock must only be deducted when the sale is successfully committed.
+
+The sale and corresponding inventory movements must be saved reliably.
+
+## 8.2 Multiple Products Per Sale
+
+A single sales transaction may contain multiple products.
+
+Each product should have:
+
+- Product name.
+- Product code.
+- Quantity.
+- Unit cost price.
+- Unit selling price.
+- Line total.
+- Line gross profit.
+
+The invoice should calculate the overall total automatically.
+
+## 8.3 Sales Invoice
+
+Every completed sale must generate a unique invoice number.
+
+Example:
+
+INV-2026-00127
+
+The invoice should contain:
+
+- NNADIX TOOLS logo.
+- Business name.
+- Business contact information.
+- Business address.
+- Invoice number.
+- Date and time.
+- Customer information.
+- Product descriptions.
+- Quantities.
+- Unit selling prices.
+- Line totals.
+- Total amount.
+- Payment information.
+- Appropriate footer.
+- Custom business stamp where configured.
+
+The invoice should support:
+
+- PDF generation.
+- Download.
+- Printing.
+- Image preview or export where supported.
+- WhatsApp sharing.
+
+The invoice should look professional and carry the NNADIX TOOLS brand identity.
+
+---
+
+# 9. GROSS PROFIT MANAGEMENT
+
+This is a critical financial feature of NNADIX TOOLS.
+
+The application must automatically calculate the gross profit or loss generated by sales.
+
+## 9.1 Profit Formula
+
+The fundamental formula is:
+
+**Profit = Amount Sold - Cost Price**
+
+For transactions involving quantities greater than one, the correct calculation is:
+
+**Gross Profit = (Unit Selling Price - Unit Cost Price) × Quantity**
+
+For a transaction containing multiple products:
+
+**Transaction Gross Profit = Sum of the Gross Profit of Every Sale Line**
+
+### Example
+
+A product has:
+
+- Cost Price: ₦45,000.
+- Selling Price: ₦60,000.
+- Quantity Sold: 2.
+
+Calculation:
+
+- Total Selling Amount = ₦120,000.
+- Total Cost = ₦90,000.
+- Gross Profit = ₦30,000.
+
+The system must calculate this automatically.
+
+## 9.2 Profit Per Transaction
+
+Every sales transaction should retain:
+
+- Product.
+- Quantity.
+- Unit cost price at the time of sale.
+- Actual unit selling price.
+- Total selling amount.
+- Total cost.
+- Gross profit or loss.
+
+Profit calculations must use the historical cost snapshot recorded on the sale, not the current product cost price.
+
+This ensures that editing a product's cost price in the future does not change historical profit figures.
+
+## 9.3 Profit Per Product
+
+The system should be able to show the total gross profit generated by each product over a selected period.
+
+It should also identify:
+
+- Best-performing products by gross profit.
+- Products with low margins.
+- Products frequently sold below cost.
+- Products generating losses.
+
+## 9.4 Profit Over Time
+
+The reporting system must calculate:
+
+- Daily gross profit.
+- Weekly gross profit.
+- Monthly gross profit.
+- Yearly gross profit.
+- Custom-period gross profit.
+
+All date calculations must use the business's local date and time.
+
+The reports should use the sale date and saved transaction records rather than the date a payment happens to be received.
+
+## 9.5 Below-Cost Sales Warning
+
+Whenever a user enters a selling price lower than the product's recorded cost price, the system must display a confirmation warning.
+
+Required warning:
+
+**Below-Cost Sale Warning**
+
+"This sale is below the cost price of [product_Name]. Are you sure you want to continue?"
+
+The user must have two options:
+
+- Cancel.
+- Continue.
+
+If the user cancels, the sale must not be completed or stock deducted.
+
+If the user continues, the application may proceed with the sale and must record the resulting loss.
+
+## 9.6 Break-Even Sale Warning
+
+If the selling price is exactly equal to the cost price, the system must display a separate warning.
+
+Suggested message:
+
+**No Profit on This Sale**
+
+"The selling price of [product_Name] is equal to its cost price. You are about to make a sale without profit. Are you sure you want to continue?"
+
+Options:
+
+- Cancel.
+- Continue.
+
+The application must record zero gross profit for that sale.
+
+## 9.7 Above-Cost Sales
+
+If the selling price is higher than the cost price, the sale can proceed without a cost-related confirmation warning.
+
+The application should calculate the expected gross profit automatically.
+
+## 9.8 Profit Reporting Terminology
+
+The application must distinguish:
+
+- Sales Revenue: Total selling value of completed sales.
+- Cost of Goods Sold: Cost basis of the products sold.
+- Gross Profit: Sales Revenue minus Cost of Goods Sold.
+- Net Profit: Gross profit minus operating expenses.
+
+The initial profit calculation described in this project is **gross profit**, not net profit.
+
+Do not label gross profit as net profit.
+
+If operating expenses are introduced later, net profit can be calculated separately.
+
+## 9.9 Partial Payments and Profit
+
+A completed sale may be paid in full or through installments.
+
+The system must distinguish:
+
+- Total sale amount.
+- Total amount paid.
+- Outstanding customer balance.
+- Gross profit from the sale.
+
+A sale's gross profit must not be confused with the amount of cash collected.
+
+Payment collection and sales profitability are separate financial concepts.
+
+---
+
+# 10. LENDING MANAGEMENT
+
+The lending module is a major feature of NNADIX TOOLS.
+
+It is designed to track products temporarily taken by colleagues, customers or other authorized recipients.
+
+A lending transaction represents physical goods leaving the shop without being immediately recorded as an ordinary sale.
+
+## 10.1 Lending Page
+
+The lending page should allow the cashier to:
+
+- Select a recipient.
+- Enter recipient name.
+- Enter phone number or WhatsApp contact.
+- Select one or multiple products.
+- Enter quantities.
+- Add notes.
+- Record the date and time.
+- Generate a unique lending reference.
+
+Example:
+
+LN-000128
+
+## 10.2 Lending Rules
+
+When a lending transaction is successfully recorded:
+
+- Stock must be deducted immediately.
+- The transaction must be saved.
+- The recipient must be recorded.
+- The products and quantities must be retained.
+- A unique lending receipt must be generated.
+
+The lending operation must not be treated as a completed sale at the time the goods leave the shop.
+
+## 10.3 Lending Receipt
+
+The receipt must be clearly distinguished from an ordinary sales invoice.
+
+It must prominently display:
+
+**LENDING RECEIPT — NOT A SALES INVOICE**
+
+The receipt should include:
+
+- NNADIX TOOLS branding.
+- Unique lending reference.
+- Date and time.
+- Recipient information.
+- Product names.
+- Product quantities.
+- Lending notes.
+- Return terms.
+- Authorized user who recorded the transaction.
+
+The receipt should communicate that items must be returned the same day if they are not sold, according to the business's lending terms.
+
+It must support PDF generation, download, printing and WhatsApp sharing.
+
+## 10.4 Lending Success Screen
+
+After a successful lending transaction, display a confirmation modal.
+
+Suggested title:
+
+**Lending Recorded Successfully!**
+
+Show:
+
+- Recipient.
+- Lending reference.
+- Products lent.
+- Quantities.
+- Date.
+
+Provide actions:
+
+- Download Receipt.
+- Share via WhatsApp.
+- Done.
+
+WhatsApp sharing must use supported platform capabilities. The application may open WhatsApp with a prepared message or use the native sharing interface to share an attached document where supported. It must not claim that a local file has been silently attached or sent when the platform does not support that operation.
+
+---
+
+# 11. RETURNS MANAGEMENT
+
+The Returns module manages products that are brought back after being lent.
+
+The system must connect returns to their original lending transactions.
+
+## 11.1 Return Process
+
+The user should:
+
+1. Search for the original lending reference.
+2. Open the lending transaction.
+3. Select the product being returned.
+4. Enter the returned quantity.
+5. Confirm the return.
+
+The system must verify that the returned quantity does not exceed the outstanding quantity.
+
+## 11.2 Return Calculations
+
+For every lending item:
+
+Outstanding Quantity = Quantity Lent - Quantity Returned - Quantity Accounted for as Sold.
+
+A valid return must increase available stock.
+
+The return must create a new inventory movement record.
+
+The system must retain:
+
+- Original lending reference.
+- Product.
+- Quantity returned.
+- Date and time.
+- User recording the return.
+- Remaining outstanding quantity.
+
+Returns must never erase or rewrite the original lending record.
+
+---
+
+# 12. AUTOMATIC LENDING DEADLINE MANAGEMENT
+
+The application must support the business rule that lent items should be returned on the same day if they are not sold.
+
+When the agreed deadline passes, outstanding items may be automatically classified as sold under the business's lending policy.
+
+This process must be carefully implemented.
+
+The system should:
+
+- Identify outstanding quantities.
+- Determine whether the lending deadline has passed.
+- Mark the appropriate quantities as sold.
+- Update the lending status.
+- Preserve the original lending record.
+- Record an auditable event explaining the automatic classification.
+
+Because the application is offline-first, deadline processing must run when the application is active and perform a catch-up check when it next opens.
+
+The system must not depend on a continuously running internet service.
+
+### Important distinction: Physical goods and financial debt
+
+When outstanding lent goods are classified as sold, they are no longer physically outstanding.
+
+However, this does not automatically mean the recipient has paid.
+
+The system must track two separate concepts:
+
+1. Physical goods outstanding.
+2. Financial balance owed.
+
+For example, a colleague may have received tools, sold them, and still owe NNADIX TOOLS the money.
+
+The system must not confuse goods returned, goods sold and money received.
+
+---
+
+# 13. PART PAYMENT MANAGEMENT
+
+The application must support transactions where customers pay in installments.
+
+A part-payment invoice is not considered fully paid until the outstanding balance becomes zero.
+
+## 13.1 Payment Records
+
+Each part-payment record should contain:
+
+- Invoice reference.
+- Customer.
+- Total invoice amount.
+- Amount paid.
+- Outstanding balance.
+- Payment date.
+- Payment method where available.
+- Payment history.
+
+## 13.2 Payment Calculations
+
+Outstanding Balance = Total Invoice Amount - Total Payments Received.
+
+The application must automatically update the balance whenever a new payment is recorded.
+
+The user should be able to add further payments to an existing invoice.
+
+Payments must be recorded as individual entries rather than overwriting the previous amount paid.
+
+## 13.3 Payment Status
+
+Possible statuses:
+
+- Unpaid.
+- Partially Paid.
+- Paid.
+- Overdue, where applicable.
+
+When the outstanding balance reaches zero, the transaction should automatically become fully paid.
+
+The complete payment history must remain available.
+
+---
+
+# 14. PENDING TRANSACTIONS MANAGEMENT
+
+The Pending Transactions page should provide a centralized view of transactions that still require attention.
+
+It should help administrators identify outstanding payments, lent products and unresolved business obligations.
+
+## 14.1 Summary Cards
+
+The page should display:
+
+1. Total Pending.
+2. Outstanding Payments.
+3. Items Currently Lent.
+4. Overdue Transactions.
+
+## 14.2 Transaction Categories
+
+Support at least:
+
+- Part Payment.
+- Lending.
+
+## 14.3 Search and Filters
+
+Allow users to search and filter by:
+
+- Invoice or receipt number.
+- Customer or recipient.
+- Product.
+- Transaction type.
+- Date.
+- Status.
+
+## 14.4 Transaction Table
+
+Recommended columns:
+
+- Reference Number.
+- Date.
+- Transaction Type.
+- Customer or Recipient.
+- Product.
+- Total Amount, where applicable.
+- Amount Paid, where applicable.
+- Financial Balance, where applicable.
+- Outstanding Quantity, where applicable.
+- Status.
+- Actions.
+
+## 14.5 Actions
+
+Depending on the transaction type and permissions, users should be able to:
+
+- View details.
+- Record payment.
+- Record returned items.
+- Account for items sold.
+- View receipt.
+- Print or download documents.
+
+## 14.6 Pending Status Rules
+
+A part-payment transaction remains pending until its financial balance is zero.
+
+A lending transaction remains pending while physical items are still unaccounted for.
+
+A lending transaction may be physically resolved even if money remains outstanding after the goods have been sold.
+
+Therefore, physical lending status and financial payment status must be maintained independently.
+
+Completed items should leave the default pending view while remaining accessible through historical records.
+
+---
+
+# 15. TRACK INVOICE
+
+NNADIX TOOLS must provide a Track Invoice feature.
+
+Its purpose is to allow authorized users to retrieve previously generated business documents.
+
+The search must support:
+
+- Sales invoices.
+- Lending receipts.
+- Part-payment invoices.
+
+## 15.1 Search Process
+
+The user enters a reference number.
+
+Examples:
+
+INV-2026-00127
+
+LN-000128
+
+The application searches the local database and returns the matching transaction.
+
+## 15.2 Results
+
+The system should display:
+
+- Reference number.
+- Document type.
+- Customer or recipient.
+- Date.
+- Transaction amount, where applicable.
+- Payment status.
+- Lending status, where applicable.
+- Transaction details.
+
+## 15.3 Available Actions
+
+- View document.
+- Print document.
+- Download PDF.
+- Export image where supported.
+- Share via WhatsApp or supported sharing interface.
+
+## 15.4 Invalid Reference
+
+If no matching transaction exists, show a clear error modal.
+
+Exact message:
+
+**Invoice not found**
+
+"Check the invoice number and try again."
+
+---
+
+# 16. CUSTOMER AND RECIPIENT MANAGEMENT
+
+The application should support customer and recipient information associated with business transactions.
+
+Where practical, provide a customer or colleague directory.
+
+Potential fields:
+
+- Full name.
+- Phone number.
+- WhatsApp number.
+- Address.
+- Notes.
+- Transaction history.
+
+The system should allow users to select previously recorded customers or recipients rather than re-entering their information for every transaction.
+
+Customer records should remain connected to their sales, payments and lending history.
+
+---
+
+# 17. REPORTS AND BUSINESS ANALYTICS
+
+The Reports module should help administrators understand the financial and operational performance of NNADIX TOOLS.
+
+## 17.1 Sales Reports
+
+Generate:
+
+- Daily sales reports.
+- Weekly sales reports.
+- Monthly sales reports.
+- Yearly sales reports.
+- Custom date-range sales reports.
+
+Display:
+
+- Total revenue.
+- Number of sales transactions.
+- Units sold.
+- Best-selling products.
+- Sales by category.
+- Sales by cashier.
+
+## 17.2 Profit Reports
+
+Generate:
+
+- Daily gross profit.
+- Weekly gross profit.
+- Monthly gross profit.
+- Yearly gross profit.
+- Custom-period gross profit.
+- Profit by product.
+- Profit by transaction.
+- Loss-making transactions.
+- Break-even transactions.
+
+The report must calculate gross profit from the historical cost and selling price snapshots recorded on sale lines.
+
+## 17.3 Inventory Reports
+
+Include:
+
+- Current stock.
+- Low-stock products.
+- Stock valuation where the costing basis is defined.
+- Total quantities restocked.
+- Total quantities sold.
+- Total quantities lent.
+- Total quantities returned.
+- Inventory movement history.
+
+## 17.4 Lending Reports
+
+Include:
+
+- Total lending transactions.
+- Products currently lent.
+- Outstanding quantities.
+- Overdue lending transactions.
+- Items returned.
+- Items accounted for as sold.
+- Outstanding financial balances associated with sold lent items.
+- Lending activity by recipient.
+
+## 17.5 Cashier Activity Reports
+
+The administrator should be able to review:
+
+- Sales recorded by each cashier.
+- Lending transactions recorded.
+- Payments received.
+- Returns recorded.
+- Relevant user activity.
+
+## 17.6 Report Export
+
+Reports should support:
+
+- PDF export.
+- CSV export.
+- Printing.
+
+Reports must use accurate database records and must not rely on hardcoded sample figures.
+
+---
+
+# 18. SETTINGS AND BUSINESS CONFIGURATION
+
+The Settings module should allow authorized administrators to configure the business application.
+
+## 18.1 Business Information
+
+Allow configuration of:
+
+- Business name.
+- Business logo.
+- Phone number.
+- WhatsApp number.
+- Email address, if applicable.
+- Business address.
+- Invoice footer.
+- Business stamp.
+
+The business name should default to NNADIX TOOLS.
+
+## 18.2 Invoice Settings
+
+Allow administrators to configure:
+
+- Invoice prefix.
+- Lending receipt prefix.
+- Invoice numbering.
+- Document footer.
+- Receipt terms.
+- Business stamp.
+- Contact information displayed on documents.
+
+Unique document references must be generated reliably.
+
+## 18.3 Inventory Settings
+
+Include:
+
+- Default minimum stock settings.
+- Low-stock alert preferences.
+- Authorized stock adjustment settings.
+
+## 18.4 User Settings
+
+Allow administrators to:
+
+- Create users.
+- Edit user information.
+- Assign roles.
+- Activate or deactivate accounts.
+- Manage authorized permissions.
+
+## 18.5 Backup and Restore
+
+Provide facilities for:
+
+- Creating local database backups.
+- Exporting backups.
+- Restoring backups.
+- Exporting business reports.
+
+Restoration must be carefully validated to avoid overwriting valid records unintentionally.
+
+---
+
+# 19. INVENTORY AND FINANCIAL AUDIT HISTORY
+
+The system must maintain a traceable record of important business operations.
+
+Examples include:
+
+- Product creation.
+- Product edits.
+- Cost price changes.
+- Restocking.
+- Sales.
+- Lending.
+- Returns.
+- Payments.
+- Stock adjustments.
+- User account changes.
+- Administrative actions.
+
+Each relevant event should record:
+
+- User responsible.
+- Date and time.
+- Operation type.
+- Related product or transaction.
+- Previous value and new value where applicable.
+- Reason where required.
+
+Historical sales, payments and inventory movements must not be silently deleted or rewritten.
+
+Products that are no longer needed should be archived or deactivated rather than permanently deleted when they have transaction history.
+
+Authorized corrections should create traceable adjustment or reversal records.
+
+---
+
+# 20. DATA STRUCTURE AND DATABASE REQUIREMENTS
+
+The database must be designed around the application's business operations.
+
+The following are logical data entities. The exact schema and relationships should be designed and documented before implementation.
+
+## 20.1 Core Entities
+
+### Users
+- User ID.
+- Name.
+- Username.
+- Secure password hash.
+- Role.
+- Account status.
+- Created date.
+
+### Products
+- Product ID.
+- Product name.
+- Product code.
+- Category ID.
+- Current cost price.
+- Current stock.
+- Minimum stock level.
+- Image reference.
+- Active status.
+- Created date.
+
+Current stock should be derived from the inventory ledger or maintained through a transactionally updated balance that can be reconciled against the ledger.
+
+### Categories
+- Category ID.
+- Category name.
+- Description.
+- Active status.
+
+### Inventory Movements
+- Movement ID.
+- Product ID.
+- Movement type.
+- Quantity.
+- Previous stock.
+- New stock.
+- Related reference.
+- User ID.
+- Date and time.
+- Notes.
+
+### Restocking Records
+- Restock ID.
+- Product ID.
+- Quantity.
+- Unit purchase cost.
+- Total purchase cost.
+- Supplier.
+- User ID.
+- Date.
+- Notes.
+
+### Sales
+- Sale ID.
+- Invoice number.
+- Customer ID.
+- Cashier ID.
+- Sale date.
+- Total amount.
+- Total cost.
+- Gross profit.
+- Payment status.
+
+### Sale Items
+- Sale item ID.
+- Sale ID.
+- Product ID.
+- Quantity.
+- Historical unit cost.
+- Actual unit selling price.
+- Line total.
+- Line gross profit.
+
+### Lending Transactions
+- Lending ID.
+- Lending reference.
+- Recipient ID.
+- User ID.
+- Date and time.
+- Lending deadline.
+- Lending status.
+- Notes.
+
+### Lending Items
+- Lending item ID.
+- Lending ID.
+- Product ID.
+- Quantity lent.
+- Quantity returned.
+- Quantity accounted for as sold.
+- Outstanding quantity.
+
+### Returns
+- Return ID.
+- Original lending reference.
+- Product ID.
+- Quantity returned.
+- User ID.
+- Date and time.
+
+### Payments
+- Payment ID.
+- Related transaction.
+- Payment amount.
+- Payment method.
+- User ID.
+- Date and time.
+- Notes.
+
+### Customers and Recipients
+- Customer or recipient ID.
+- Name.
+- Phone number.
+- WhatsApp number.
+- Address.
+- Notes.
+
+### Audit Logs
+- Audit ID.
+- User ID.
+- Action.
+- Entity type.
+- Entity reference.
+- Previous values where applicable.
+- New values where applicable.
+- Date and time.
+
+### Business Settings
+- Business details.
+- Branding.
+- Document numbering.
+- Invoice configuration.
+- Operational preferences.
+
+## 20.2 Database Integrity
+
+The database must support:
+
+- Unique transaction references.
+- Foreign-key relationships.
+- Required-field validation.
+- Transactional writes.
+- Reliable stock updates.
+- Payment history.
+- Historical cost snapshots.
+- Database migrations.
+- Backup and restore.
+
+A multi-item sale must not be partially recorded if one of its required operations fails.
+
+For example, a sale, its sale lines, payment entries and inventory movements should be saved atomically where appropriate.
+
+---
+
+# 21. CRITICAL BUSINESS RULES
+
+These rules must be respected throughout development.
+
+1. Products enter inventory through opening stock, restocking or valid returns.
+2. Products leave inventory through sales or lending.
+3. Every stock change must be recorded.
+4. Sales must not exceed available stock.
+5. Lending immediately reduces available stock.
+6. Valid returns increase available stock.
+7. A return cannot exceed the outstanding quantity.
+8. A lending transaction is not automatically an ordinary completed sale when first recorded.
+9. Outstanding lent items may be classified as sold after the agreed deadline according to the configured business policy.
+10. Physical lending status and financial debt must be tracked separately.
+11. Every sale has an actual selling price entered at the point of sale.
+12. Every product has a recorded cost price.
+13. Selling price equal to cost price triggers a break-even confirmation.
+14. Selling price below cost price triggers a below-cost confirmation.
+15. Cancelling either warning must prevent the sale from being completed.
+16. Gross profit is calculated from the historical cost and selling price of each sale line.
+17. Editing current product cost must not alter historical profits.
+18. Part-payment records must retain every installment.
+19. A part-payment invoice remains pending until its balance reaches zero.
+20. Sales profit and cash received must not be confused.
+21. Historical transactions must remain traceable.
+22. Only authorized users may perform restricted administrative operations.
+23. The application must support ordinary local operations without internet access.
+24. Important database operations must be protected against incomplete writes and duplicate submissions.
+
+---
+
+# 22. SCREEN AND MODULE INVENTORY
+
+The application should include the following screens and interfaces.
+
+| No. | Screen / Module | Purpose |
+|---|---|---|
+| 1 | Splash Screen | Display NNADIX TOOLS branding |
+| 2 | Login | Authenticate users |
+| 3 | Administrator Dashboard | Display business performance |
+| 4 | Cashier Dashboard | Provide operational access |
+| 5 | Product Inventory | View and search products |
+| 6 | Add Product | Create products and record cost price |
+| 7 | Edit Product | Update permitted product details |
+| 8 | Product Details | View product and stock history |
+| 9 | Restocking | Record new stock purchases |
+| 10 | Inventory Movements | View stock ledger |
+| 11 | Sales | Record customer purchases |
+| 12 | Sales Invoice Preview | View and generate invoices |
+| 13 | Lending | Record products lent |
+| 14 | Lending Success Modal | Confirm successful lending |
+| 15 | Lending Receipt Preview | View and generate lending receipts |
+| 16 | Returns | Record returned products |
+| 17 | Lending History | Review lending activity |
+| 18 | Pending Transactions | Manage unresolved transactions |
+| 19 | Track Invoice | Search business documents |
+| 20 | Payment Management | Record installment payments |
+| 21 | Reports | Review business performance |
+| 22 | Users | Manage administrators and cashiers |
+| 23 | Settings | Configure business operations |
+| 24 | Backup and Restore | Protect and recover records |
+| 25 | Admin Profile | Display administrator information |
+
+The application should provide consistent navigation between related screens.
+
+---
+
+# 23. IMPORTANT OPERATIONAL WORKFLOWS
+
+## 23.1 Product Creation Workflow
+
+1. Administrator opens Add Product.
+2. Enters product information.
+3. Enters unit cost price.
+4. Enters opening stock quantity.
+5. Saves the product.
+6. Application validates the data.
+7. Product record and opening stock movement are saved.
+8. Product appears in inventory.
+
+## 23.2 Sales Workflow
+
+1. Cashier opens Sales.
+2. Searches for a product.
+3. Selects the product.
+4. Enters quantity.
+5. Enters actual selling price.
+6. Application checks available stock.
+7. Application compares selling price against cost price.
+8. If selling price is equal to or below cost, the appropriate warning appears.
+9. User confirms or cancels.
+10. Cashier reviews the transaction.
+11. Sale is saved.
+12. Inventory is deducted.
+13. Profit is calculated and stored.
+14. Invoice is generated.
+
+## 23.3 Lending Workflow
+
+1. Cashier opens Lending.
+2. Selects recipient.
+3. Selects products.
+4. Enters quantities.
+5. Application checks available stock.
+6. Transaction is saved.
+7. Stock is deducted.
+8. Unique lending reference is generated.
+9. Lending receipt is generated.
+10. Success modal appears.
+11. User downloads or shares receipt.
+
+## 23.4 Return Workflow
+
+1. User opens Returns.
+2. Searches for original lending reference.
+3. Selects the product.
+4. Enters quantity returned.
+5. Application validates outstanding quantity.
+6. Return is saved.
+7. Stock is increased.
+8. Lending status and outstanding quantity are recalculated.
+
+## 23.5 Part-Payment Workflow
+
+1. Customer makes an initial payment.
+2. Payment is recorded against the appropriate invoice.
+3. Application calculates outstanding balance.
+4. Invoice is marked partially paid.
+5. Customer makes another payment.
+6. New payment is added to the payment history.
+7. Outstanding balance is recalculated.
+8. Invoice becomes paid when the balance reaches zero.
+
+---
+
+# 24. BACKUP, RECOVERY AND DATA PROTECTION
+
+Business records must be treated as important operational data.
+
+The application must provide a reliable backup strategy.
+
+Requirements:
+
+- Local database backups.
+- User-initiated backup export.
+- Backup restoration.
+- Validation before restoring.
+- Protection against accidental data loss.
+- Clear backup timestamps.
+- Backup compatibility checks.
+
+A backup should not simply copy a database file while it is being modified in a way that could produce an inconsistent copy. Use a database-safe backup procedure.
+
+The application should provide clear feedback after backup or restoration operations.
+
+Sensitive user credentials must not be stored as plain text.
+
+---
+
+# 25. DEVELOPMENT METHODOLOGY: PRACTICAL VIBE CODING
+
+The application will be developed using the Practical Vibe Coding methodology.
+
+The AI coding assistant should follow a disciplined, incremental process.
+
+## 25.1 AGENTS.md
+
+A comprehensive AGENTS.md must be created at the root of the project.
+
+It will act as the project's source of truth.
+
+It should define:
+
+- AI developer role.
+- Project overview.
+- Technology stack.
+- Folder structure.
+- Architecture.
+- UI and design rules.
+- Database rules.
+- Inventory business logic.
+- Financial calculations.
+- Permissions.
+- Security rules.
+- Coding standards.
+- Testing requirements.
+- Dependency rules.
+- Development philosophy.
+
+The AI must read and follow AGENTS.md before implementing every feature.
+
+## 25.2 Four-Part Prompt Structure
+
+Every development prompt should contain:
+
+1. **Anchor:** Read AGENTS.md and follow it strictly.
+2. **Task:** One clearly defined feature or screen.
+3. **Constraints:** State what must not be changed or broken.
+4. **Reference:** Attach the relevant UI design, documentation or example.
+
+## 25.3 Feature Development Loop
+
+For each feature:
+
+1. Write one focused prompt.
+2. Ask the AI to inspect relevant existing code.
+3. Implement the requested feature.
+4. Review the code changes.
+5. Run the application.
+6. Test the new functionality.
+7. Test previously implemented features.
+8. Fix identified problems.
+9. Run formatting, linting and relevant tests.
+10. Commit the working changes to Git.
+
+Do not build the entire application through one enormous prompt.
+
+Do not accept generated code without testing it.
+
+Do not allow an AI to rewrite unrelated working features.
+
+## 25.4 Testing Philosophy
+
+The application must be tested for both appearance and actual business functionality.
+
+Examples:
+
+- Creating a product should save it permanently.
+- Closing and reopening the application should not erase records.
+- Restocking should increase stock.
+- Sales should reduce stock.
+- Lending should reduce stock.
+- Returns should increase stock.
+- Overselling should be prevented.
+- Cost-price warnings should work correctly.
+- Profit calculations should be accurate.
+- Part payments should update outstanding balances.
+- Invoice references should remain unique.
+- Unauthorized users should not access restricted operations.
+- Offline operations should work without internet.
+- Backup restoration should preserve records.
+
+---
+
+# 26. DEVELOPMENT PHASES AND PRIORITIES
+
+The project should be built in controlled phases.
+
+## Phase 1: Project Foundation
+
+- Install and configure Flutter.
+- Configure macOS, Android and iOS targets.
+- Initialize Git.
+- Create the project structure.
+- Configure the design system.
+- Configure SQLite.
+- Implement database initialization and migrations.
+- Create AGENTS.md.
+- Verify offline persistence.
+
+**Completion requirement:** A working application foundation with reliable local database persistence.
+
+## Phase 2: Authentication and User Roles
+
+- Login.
+- Administrator account.
+- Cashier accounts.
+- Role-based access.
+- User management.
+- Permissions.
+
+**Completion requirement:** Different users can access only the operations permitted by their roles.
+
+## Phase 3: Product and Inventory Management
+
+- Add products.
+- Record cost prices.
+- Product categories.
+- Product listing.
+- Product details.
+- Opening stock.
+- Inventory ledger.
+- Stock adjustments.
+- Low-stock alerts.
+- Restocking.
+
+**Completion requirement:** Product and stock records are accurate, persistent and traceable.
+
+## Phase 4: Sales and Profit Management
+
+- Sales screen.
+- Dynamic selling price.
+- Multiple products per transaction.
+- Cost-price comparison.
+- Break-even warnings.
+- Below-cost warnings.
+- Stock deduction.
+- Profit calculation.
+- Sales invoice.
+- Historical cost snapshots.
+
+**Completion requirement:** Sales, stock and gross profit calculations work accurately.
+
+## Phase 5: Lending and Returns
+
+- Lending screen.
+- Lending receipts.
+- Lending history.
+- Outstanding item tracking.
+- Automatic deadline processing.
+- Returns.
+- Sold-item accounting.
+- Separate financial debt tracking.
+
+**Completion requirement:** Physical stock and lending obligations remain accurate.
+
+## Phase 6: Payments and Pending Transactions
+
+- Part payments.
+- Payment history.
+- Outstanding balances.
+- Pending transactions dashboard.
+- Transaction details.
+- Track Invoice.
+- Document retrieval.
+
+**Completion requirement:** The system correctly tracks financial and physical obligations.
+
+## Phase 7: Reports and Business Analytics
+
+- Sales reports.
+- Gross profit reports.
+- Inventory reports.
+- Lending reports.
+- Cashier activity reports.
+- Date-range filtering.
+- PDF and CSV export.
+
+**Completion requirement:** Reports are generated from actual transaction records.
+
+## Phase 8: Settings, Backup and Final Testing
+
+- Business configuration.
+- Invoice settings.
+- User settings.
+- Backup and restore.
+- Audit history.
+- Performance testing.
+- Security testing.
+- Desktop testing.
+- Android testing.
+- iPhone testing.
+- Production builds.
+
+**Completion requirement:** The application is stable enough for real business use.
+
+---
+
+# 27. FUTURE ENHANCEMENTS
+
+The following features may be considered after the core application is reliable.
+
+They should not distract from the initial development priorities.
+
+- Multi-device synchronization.
+- Cloud backup.
+- Barcode scanning.
+- QR code product identification.
+- Advanced stock valuation.
+- Supplier management.
+- Customer credit management.
+- Expense tracking.
+- Net profit reporting.
+- Advanced business analytics.
+- Automated reminders.
+- Advanced audit reporting.
+- More sophisticated cashier approval workflows.
+
+Future features must integrate with the existing architecture without compromising historical records or business calculations.
+
+---
+
+# 28. DEFINITION OF A SUCCESSFUL APPLICATION
+
+NNADIX TOOLS will be considered successfully implemented when:
+
+1. It runs on macOS, Android and iPhone.
+2. Core business operations work offline.
+3. Product records persist reliably.
+4. Every stock movement is traceable.
+5. Restocking updates stock correctly.
+6. Sales deduct stock correctly.
+7. Lending deducts stock correctly.
+8. Returns restore stock correctly.
+9. Selling prices can be entered dynamically.
+10. Cost prices are recorded for every product.
+11. Below-cost and break-even warnings work.
+12. Gross profit calculations are accurate.
+13. Historical profit figures do not change when current product cost prices change.
+14. Sales invoices and lending receipts are generated correctly.
+15. Part payments and outstanding balances are tracked accurately.
+16. Pending transactions are correctly identified.
+17. Track Invoice retrieves the appropriate documents.
+18. Administrator and cashier permissions work correctly.
+19. Reports use actual database records.
+20. Backups can be created and restored.
+21. Important operations are auditable.
+22. The visual experience is consistent with the approved NNADIX TOOLS design.
+23. The application has been tested on its target platforms.
+24. No major business workflow depends on invented or hardcoded sample data.
+
+---
+
+# 29. FINAL INSTRUCTIONS TO THE AI DEVELOPER
+
+You are responsible for helping build NNADIX TOOLS as a complete, professional and dependable business management application.
+
+Approach the project as a senior software engineer, database architect and product developer.
+
+Do not treat this project as a simple dashboard design exercise.
+
+Understand the business workflows before implementing them.
+
+Pay particular attention to inventory integrity, historical transaction records, cost-price snapshots, gross profit calculations, lending obligations, partial payments and offline database reliability.
+
+Do not invent business rules when requirements are unclear. Ask questions before making decisions that could affect financial calculations, stock records or historical transactions.
+
+Do not introduce unnecessary complexity.
+
+Do not build multiple unrelated features in one prompt.
+
+Do not change approved designs without authorization.
+
+Do not silently delete or overwrite business records.
+
+Do not use hardcoded sample data as a substitute for real database functionality.
+
+Build one feature at a time, verify it, preserve existing functionality and document important technical decisions.
+
+The project must prioritize reliability, accuracy, usability and maintainability over development speed.
+
+**The ultimate objective is to deliver a complete, reliable and professional offline-first business management system that NNADIX TOOLS can use for its real daily operations.**
+
+**NNADIX TOOLS — Quality Tools. Reliable Results.**
